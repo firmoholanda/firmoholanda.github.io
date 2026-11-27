@@ -1,86 +1,40 @@
-# 📃 my personal portfolio
+# firmo holanda, personal portfolio
 
-this is my personal portfolio
+Static portfolio site, live at https://firmoholanda.github.io (GitHub Pages, branch `main`).
+Plain HTML, CSS and a little JavaScript. No framework, no runtime dependencies.
 
+## Layout
 
+| Path | What it is |
+| --- | --- |
+| `index.html` | The page. The project tiles between the `projects:` markers are generated, do not edit them by hand. |
+| `data/projects.json` | Single source of truth for every project tile (name, description, chips, links, media). |
+| `scripts/build.py` | Validates the data, renders the tiles into `index.html` and stamps the CSS/JS URLs with a content hash. |
+| `scripts/test_build.py` | Unit tests for the build script. |
+| `css/style.css` | Styles. Spacing, type scale and proportions follow the golden ratio (see the header comment). |
+| `js/site.js` | Eased nav scroll with a section animation, current-section marker, and play/pause for demo videos. |
+| `img/`, `img/projects/` | Images and videos. The build warns about files nothing references. |
 
-## 📡 technologies used
+## Add or change a project
 
-- bootstrap
-- jquery
-- webpacker
-- git
-
-bootstrap, jquery, webpacker and git was used on this project.
-
-
-
-## 🚀 the project
-
-this project can be found in https://github.com/firmoholanda/firmoholanda.github.io
-
-
-### ✨ [live version](https://firmoholanda.github.io)
-
-<a href="https://firmoholanda.github.io/" target="_blank">
-    <img alt="app image" src="https://github.com/firmoholanda/firmoholanda.github.io/blob/version-01/img/app-img.png"/>
-</a>
-
-
-
-## 🔨 instructions
-
-To get started with the app, clone the repo and then install the needed gems:
+1. Put the screenshot, gif or video in `img/projects/`.
+2. Add or edit an entry in `data/projects.json`. Use `"code": null` for a private repo (no code link is shown) and `"wide": true` for the single featured tile.
+3. Build and test:
 
 ```
-$ bundle install --without production
+python3 scripts/build.py
+python3 -m unittest discover -s scripts
 ```
 
-Next, migrate the database:
+The build fails with a message naming the project if a field is missing, a link is not `https`, or a media file is missing or empty.
+Run `python3 scripts/build.py --check` to see whether `index.html` is out of date (exit code 1 if so).
+
+When you change `css/style.css` or `js/site.js`, run the build again: it updates the `?v=` hash so browsers never keep a stale copy (GitHub Pages caches files for 10 minutes).
+
+## Preview locally
 
 ```
-$ rails db:migrate
+python3 -m http.server 8000
 ```
 
-Finally, run the test suite to verify that everything is working correctly:
-
-```
-$ rails test
-```
-
-If the test suite passes, you'll be ready to run the app in a local server:
-
-```
-$ rails server
-```
-
-
-
-## 🤝 contributing
-
-contributions, issues, and feature requests are welcome!<br/>feel free to check [issues page](hhttps://github.com/firmoholanda/stay-in-touch/development/issues).
-
-1. fork it (https://github.com/firmoholanda/stay-in-touch/development/fork)
-2. create your working branch (git checkout -b [choose-a-name])
-3. commit your changes (git commit -am 'what this commit will fix/add/improve')
-4. push to the branch (git push origin [chosen-name])
-5. create a new pull request
-
-
-
-## 🤖 contributor
-
-
-firmo holanda - [GitHub](https://github.com/firmoholanda)
-
-
-
-## 🙋‍♂ show your support
-
-give a ⭐️ if you like this project!
-
-
-
-## 📝 license
-
-this project is [MIT](https://github.com/firmoholanda/stay-in-touch/development/license.txt) licensed.
+then open http://localhost:8000.

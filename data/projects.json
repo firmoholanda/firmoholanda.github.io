@@ -1,0 +1,411 @@
+{
+  "projects": [
+    {
+      "name": "ai-in-the-app",
+      "desc": "an ai assistant that can use the phone it runs on. answers stream in as they are written, the assistant calls native features through tools, and the chat keeps working when the connection drops.",
+      "chips": [
+        "expo",
+        "react",
+        "typescript",
+        "claude"
+      ],
+      "code": "https://github.com/firmoholanda/ai-in-the-app",
+      "live": null,
+      "media": {
+        "kind": "video",
+        "shape": "portrait",
+        "src": "img/projects/ai-in-the-app.mp4",
+        "poster": "img/projects/ai-in-the-app.png"
+      },
+      "wide": true
+    },
+    {
+      "name": "expo-docs-rag",
+      "desc": "ask questions about expo router and get answers that cite the exact doc passages they came from. hybrid bm25 + embeddings search, with an eval suite and dashboard. python, fastapi and claude.",
+      "chips": [
+        "python",
+        "fastapi",
+        "claude"
+      ],
+      "code": "https://github.com/firmoholanda/expo-docs-rag",
+      "live": null,
+      "media": null
+    },
+    {
+      "name": "dns-finder",
+      "desc": "a mac app that finds the dns servers on your local network, compares them with public ones and ranks them by response time. built with swift and swiftui using ai-assisted development (claude code).",
+      "chips": [
+        "swift",
+        "swiftui",
+        "macos",
+        "claude"
+      ],
+      "code": null,
+      "live": null,
+      "media": {
+        "kind": "video",
+        "shape": "landscape",
+        "src": "img/projects/dns-finder.mp4",
+        "poster": "img/projects/dns-finder.jpg"
+      }
+    },
+    {
+      "name": "ruby-twitter-bot",
+      "desc": "this bot was built in ruby, using twitter's api. it was created to store the location of any given tweet and analyze which countries spoke most about a topic.",
+      "chips": [
+        "api"
+      ],
+      "code": "https://github.com/firmoholanda/ruby-twitter-bot",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-ruby-twitter-bot.png"
+      }
+    },
+    {
+      "name": "parceled-app-frontend",
+      "desc": "parceled sr. react code challenge, 2023.",
+      "chips": [
+        "react",
+        "typescript",
+        "node",
+        "git"
+      ],
+      "code": "https://github.com/firmoholanda/parceled-app-frontend",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/parceled-app-frontend.png"
+      }
+    },
+    {
+      "name": "weather-app-js-webpack",
+      "desc": "a weather forecast site using the weather api. you can search for a specific location and toggle displaying the data in fahrenheit or celsius.",
+      "chips": [
+        "api",
+        "eslint",
+        "git",
+        "github actions",
+        "webpack"
+      ],
+      "code": "https://github.com/firmoholanda/weather-app-js-webpack",
+      "live": "https://raw.githack.com/firmoholanda/weather-app-js-webpack/release/dist/index.html",
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-weather-app-js-webpack.png"
+      }
+    },
+    {
+      "name": "calculator-app-react",
+      "desc": "a calculator app, created with react.",
+      "chips": [
+        "react",
+        "javascript",
+        "git"
+      ],
+      "code": "https://github.com/firmoholanda/calculator-app-react",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/calculator-app-react.png"
+      }
+    },
+    {
+      "name": "bookstore-react-redux",
+      "desc": "a bookstore app created with react and redux, to help users organize and manage their bookstore.",
+      "chips": [
+        "react"
+      ],
+      "code": "https://github.com/firmoholanda/bookstore-react-redux",
+      "live": null,
+      "media": null
+    },
+    {
+      "name": "bookstore-rails-api",
+      "desc": "rest api for the bookstore-react-redux front-end. a signed user can add, remove, list and update books and select a favorite.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/bookstore-rails-api",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/bookstore-rails-api.png"
+      }
+    },
+    {
+      "name": "parceled-app-backend",
+      "desc": "rails api that lets a signed user add, remove, list and update books, and select a favorite one.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/parceled-app-backend",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/parceled-app-backend.png"
+      }
+    },
+    {
+      "name": "platform-game-js-webpack-phaser",
+      "desc": "a video game built with javascript and the phaser game engine.",
+      "chips": [
+        "javascript"
+      ],
+      "code": "https://github.com/firmoholanda/platform-game-js-webpack-phaser",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/platform-game-js-webpack-phaser.gif"
+      }
+    },
+    {
+      "name": "group-our-transactions",
+      "desc": "this is a ruby on rails project that groups hours spent on different projects at your university.",
+      "chips": [
+        "eslint"
+      ],
+      "code": "https://github.com/firmoholanda/group-our-transactions",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-group-our-transactions.gif"
+      }
+    },
+    {
+      "name": "newsweek.com-clone",
+      "desc": "in this project, i got a chance to try out twitter’s bootstrap framework by building a site that actually uses it – newsweek.com",
+      "chips": [
+        "eslint"
+      ],
+      "code": "https://github.com/firmoholanda/newsweek.com-clone",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-newsweek.com-clone.jpg"
+      }
+    },
+    {
+      "name": "apple.com-clone",
+      "desc": "this project consists of building an html document that matches the appearance of 2014 apple.com",
+      "chips": [
+        "eslint"
+      ],
+      "code": "https://github.com/firmoholanda/apple.com-clone",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-apple.com-clone.gif"
+      }
+    },
+    {
+      "name": "spotify.com-clone",
+      "desc": "clone of spotify login page using a personal css framework",
+      "chips": [
+        "eslint"
+      ],
+      "code": "https://github.com/firmoholanda/spotify.com-clone",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/portfolio-img-spotify.com-clone.gif"
+      }
+    },
+    {
+      "name": "restaurant-js-webpack",
+      "desc": "practice in dom manipulation by dynamically rendering a simple restaurant homepage.",
+      "chips": [
+        "javascript"
+      ],
+      "code": "https://github.com/firmoholanda/restaurant-js-webpack",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/restaurant-js-webpack.gif"
+      }
+    },
+    {
+      "name": "tictactoe-js",
+      "desc": "tic-tac-toe game made with javascript that you can play in your browser.",
+      "chips": [
+        "javascript"
+      ],
+      "code": "https://github.com/firmoholanda/tictactoe-js",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/tictactoe-js.png"
+      }
+    },
+    {
+      "name": "testing-practice-js-jest",
+      "desc": "jest testing practice for javascript.",
+      "chips": [
+        "javascript"
+      ],
+      "code": "https://github.com/firmoholanda/testing-practice-js-jest",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/testing-practice-js-jest.png"
+      }
+    },
+    {
+      "name": "mint.com-clone",
+      "desc": "an html document that matches the appearance of mint.com.",
+      "chips": [
+        "html5"
+      ],
+      "code": "https://github.com/firmoholanda/mint.com-clone",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/mint.com-clone.gif"
+      }
+    },
+    {
+      "name": "personal-css-framework",
+      "desc": "a grid-based css framework, like bootstrap, with the basic functionality needed to build a website.",
+      "chips": [
+        "css3"
+      ],
+      "code": "https://github.com/firmoholanda/personal-css-framework",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/personal-css-framework.png"
+      }
+    },
+    {
+      "name": "smashingmagazine.com-design-teardown",
+      "desc": "grayscale heat map of smashingmagazine.com that shows which elements carry the greatest weight in the visual hierarchy.",
+      "chips": [
+        "html5"
+      ],
+      "code": "https://github.com/firmoholanda/smashingmagazine.com-design-teardown",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/smashingmagazine.com-heatmap.png"
+      }
+    },
+    {
+      "name": "members-only",
+      "desc": "an exclusive clubhouse where members can write posts about non-members. inside, members see the author; outside, only the story.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/members-only",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/members-only.png"
+      }
+    },
+    {
+      "name": "dialog-rails",
+      "desc": "rails api with a crud user table.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/dialog-rails",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/dialog-rails.png"
+      }
+    },
+    {
+      "name": "dialog-node",
+      "desc": "node version of the dialog app.",
+      "chips": [
+        "javascript"
+      ],
+      "code": "https://github.com/firmoholanda/dialog-node",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/dialog-node.png"
+      }
+    },
+    {
+      "name": "micro-reddit",
+      "desc": "a very junior version of reddit: the data structures behind link submissions and commenting.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/micro-reddit",
+      "live": null,
+      "media": null
+    },
+    {
+      "name": "sample-app",
+      "desc": "the app from the ruby on rails tutorial: ruby, rails, html and css, databases, version control, testing and deployment.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/sample-app",
+      "live": null,
+      "media": null
+    },
+    {
+      "name": "rest-client",
+      "desc": "poking around http requests from the command line with the rest-client gem.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/rest-client",
+      "live": null,
+      "media": null
+    },
+    {
+      "name": "ruby-bubble-sort",
+      "desc": "an implementation of the bubble sort algorithm in ruby.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/ruby-bubble-sort",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/ruby-bubble-sort.png"
+      }
+    },
+    {
+      "name": "ruby-enumerable-methods",
+      "desc": "a rebuild of some of ruby's built-in enumerable methods.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/ruby-enumerable-methods",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/ruby-enumerable-methods.png"
+      }
+    },
+    {
+      "name": "sqlzoo-answers",
+      "desc": "my answers to the sqlzoo sql tutorial course.",
+      "chips": [
+        "sql"
+      ],
+      "code": "https://github.com/firmoholanda/sqlzoo-answers",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/sqlzoo-answers.png"
+      }
+    },
+    {
+      "name": "appgas-tech-challenge",
+      "desc": "coding challenge for appgas, with rspec and rubocop.",
+      "chips": [
+        "ruby"
+      ],
+      "code": "https://github.com/firmoholanda/appgas-tech-challenge",
+      "live": null,
+      "media": null
+    }
+  ]
+}

@@ -26,14 +26,27 @@
   var DURATION = 1000;
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } // easeInOutCubic
 
-  function scrollToY(y, done) {
-    var start = window.pageYOffset, dist = y - start, t0 = null;
+  var cancelScroll = null; // stops the running animation, if any
+
+  function scrollToY(y) {
+    if (cancelScroll) cancelScroll();
+    var start = window.pageYOffset, dist = y - start, t0 = null, stopped = false;
     root.style.scrollBehavior = 'auto'; // our own easing, not the browser's
+    function stop() {
+      stopped = true;
+      root.style.scrollBehavior = '';
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); });
+      cancelScroll = null;
+    }
+    // never fight the user: any manual scroll input ends the animation
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    cancelScroll = stop;
     function step(ts) {
+      if (stopped) return;
       if (t0 === null) t0 = ts;
       var p = Math.min((ts - t0) / DURATION, 1);
       window.scrollTo(0, start + dist * ease(p));
-      if (p < 1) { requestAnimationFrame(step); } else { root.style.scrollBehavior = ''; if (done) done(); }
+      if (p < 1) { requestAnimationFrame(step); } else { stop(); }
     }
     requestAnimationFrame(step);
   }
@@ -51,7 +64,8 @@
       var target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
-      var y = hash === '#home' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 55;
+      var navHeight = document.querySelector('.navbar').offsetHeight;
+      var y = hash === '#home' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - navHeight;
       var max = root.scrollHeight - window.innerHeight;
       scrollToY(Math.max(0, Math.min(y, max)));
       setTimeout(function () { play(target); }, DURATION * 0.55); // as the section arrives
