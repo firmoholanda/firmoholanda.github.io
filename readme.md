@@ -12,7 +12,7 @@ Plain HTML, CSS and a little JavaScript. No framework, no runtime dependencies.
 | `scripts/build.py` | Validates the data, renders the tiles into `index.html` and stamps the CSS/JS URLs with a content hash. |
 | `scripts/test_build.py` | Unit tests for the build script. |
 | `css/style.css` | Styles. Spacing, type scale and proportions follow the golden ratio (see the header comment). |
-| `js/site.js` | Eased nav scroll with a section animation, current-section marker, and play/pause for demo videos. |
+| `js/site.js` | Eased nav scroll with a section animation and current-section marker. |
 | `img/`, `img/projects/` | Images and videos. The build warns about files nothing references. |
 
 ## Add or change a project

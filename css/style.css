@@ -194,11 +194,6 @@ section { padding: var(--s7) 0; }
   border-radius: var(--s3); background: var(--bg-alt);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
-.vid-toggle {
-  position: absolute; right: var(--s2); bottom: var(--s2);
-  font: inherit; font-size: var(--fs-xs); line-height: 1; cursor: pointer;
-  color: #fff; background: rgba(0,0,0,.6); border: 0; border-radius: 999px; padding: var(--s1) var(--s2);
-}
 /* placeholder for projects without a picture or video: same 1.618 : 1 box */
 .tile-img .ph span { font-size: var(--fs-xs); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .tile-img .ph {
