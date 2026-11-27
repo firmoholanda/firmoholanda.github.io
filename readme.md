@@ -18,7 +18,7 @@ Plain HTML, CSS and a little JavaScript. No framework, no runtime dependencies.
 ## Add or change a project
 
 1. Put the screenshot, gif or video in `img/projects/`.
-2. Add or edit an entry in `data/projects.json`. Use `"code": null` for a private repo (no code link is shown) and `"wide": true` for the single featured tile.
+2. Add or edit an entry in `data/projects.json`. Use `"code": null` for a private repo (no code link is shown, and the media opens the `live` page instead, or is not clickable when there is none) and `"wide": true` for the single featured tile.
 3. Build and test:
 
 ```

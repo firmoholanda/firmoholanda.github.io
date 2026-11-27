@@ -16,8 +16,7 @@
         "shape": "portrait",
         "src": "img/projects/ai-in-the-app.mp4",
         "poster": "img/projects/ai-in-the-app.png"
-      },
-      "wide": true
+      }
     },
     {
       "name": "kinship",
@@ -36,18 +35,6 @@
       }
     },
     {
-      "name": "expo-docs-rag",
-      "desc": "ask questions about expo router and get answers that cite the exact doc passages they came from. hybrid bm25 + embeddings search, with an eval suite and dashboard. python, fastapi and claude.",
-      "chips": [
-        "python",
-        "fastapi",
-        "claude"
-      ],
-      "code": "https://github.com/firmoholanda/expo-docs-rag",
-      "live": null,
-      "media": null
-    },
-    {
       "name": "dns-finder",
       "desc": "a mac app that finds the dns servers on your local network, compares them with public ones and ranks them by response time. built with swift and swiftui using ai-assisted development (claude code).",
       "chips": [
@@ -64,6 +51,18 @@
         "src": "img/projects/dns-finder.mp4",
         "poster": "img/projects/dns-finder.jpg"
       }
+    },
+    {
+      "name": "expo-docs-rag",
+      "desc": "ask questions about expo router and get answers that cite the exact doc passages they came from. hybrid bm25 + embeddings search, with an eval suite and dashboard. python, fastapi and claude.",
+      "chips": [
+        "python",
+        "fastapi",
+        "claude"
+      ],
+      "code": "https://github.com/firmoholanda/expo-docs-rag",
+      "live": null,
+      "media": null
     },
     {
       "name": "ruby-twitter-bot",

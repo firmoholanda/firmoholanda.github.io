@@ -110,9 +110,21 @@ class RenderTests(unittest.TestCase):
     def test_placeholder_when_no_media(self):
         self.assertIn('class="ph"', build.render_tile(project()))
 
-    def test_image_links_to_live_site_before_code(self):
-        out = build.render_media(project(live="https://example.com/live", media={"kind": "image", "src": "img/a.png"}))
+    def test_media_links_to_code_before_live(self):
+        img = {"kind": "image", "src": "img/a.png"}
+        out = build.render_media(project(live="https://example.com/live", media=img))
+        self.assertIn('href="https://github.com/x/demo"', out)
+        out = build.render_media(project(code=None, live="https://example.com/live", media=img))
         self.assertIn('href="https://example.com/live"', out)
+
+    def test_video_is_linked_and_unlinked_when_no_target(self):
+        vid = {"kind": "video", "shape": "portrait", "src": "a.mp4", "poster": "a.png"}
+        linked = build.render_media(project(media=vid))
+        self.assertTrue(linked.startswith('<a class="tile-img phone"'))
+        self.assertIn('href="https://github.com/x/demo"', linked)
+        bare = build.render_media(project(code=None, media=vid))
+        self.assertTrue(bare.startswith('<div class="tile-img phone"'))
+        self.assertNotIn("href=", bare)
 
 
 class PageTests(unittest.TestCase):

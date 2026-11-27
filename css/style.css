@@ -156,7 +156,8 @@ section { padding: var(--s7) 0; }
 .tile {
   background: var(--bg-alt); border-radius: var(--radius); padding: var(--s4) var(--s3);
   text-align: center; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center;
+  /* two rows (text, media) shared with the neighbours in the row via subgrid, so all media sit on one centre line */
+  display: grid; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; justify-items: center;
 }
 .tile h3 { font-size: var(--fs-1); overflow-wrap: anywhere; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
 .tile h3 a { color: var(--text); }
@@ -168,7 +169,7 @@ section { padding: var(--s7) 0; }
 .tile-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s3); }
 .tile-links .link { margin: var(--s1) 0; }
 .tile-body { display: flex; flex-direction: column; align-items: center; }
-.tile-img { margin-top: auto; padding-top: var(--s4); width: 100%; }
+.tile-img { align-self: center; padding-top: var(--s4); width: 100%; }
 .tile-img img {
   width: 100%; aspect-ratio: 1.618 / 1; height: auto; object-fit: cover; object-position: top;
   border-radius: var(--s3);

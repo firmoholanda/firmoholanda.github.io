@@ -101,21 +101,26 @@ def render_links(p):
 
 
 def render_media(p):
+    """Media opens the project's repo when it has one, else its live page; no link if neither."""
     m = p.get("media")
     name = esc(p["name"])
-    if m and m["kind"] == "video":
-        cls = VIDEO_SHAPES[m["shape"]]
-        return (f'<div class="tile-img {cls}"><video src="{esc(m["src"])}" poster="{esc(m["poster"])}" '
-                f'autoplay muted loop playsinline preload="metadata" aria-label="{name} demo"></video></div>')
-    target = p.get("live") or p.get("code")
-    if m and m["kind"] == "image":
-        inner = f'<img src="{esc(m["src"])}" alt="" loading="lazy" decoding="async" />'
+    target = p.get("code") or p.get("live")
+    is_video = bool(m) and m["kind"] == "video"
+    if is_video:
+        cls = f'tile-img {VIDEO_SHAPES[m["shape"]]}'
+        inner = (f'<video src="{esc(m["src"])}" poster="{esc(m["poster"])}" '
+                 f'autoplay muted loop playsinline preload="metadata" aria-label="{name} demo"></video>')
     else:
-        inner = f'<div class="ph"><i class="fas fa-code"></i><span>{esc_text(p["name"])}</span></div>'
+        cls = "tile-img"
+        if m and m["kind"] == "image":
+            inner = f'<img src="{esc(m["src"])}" alt="" loading="lazy" decoding="async" />'
+        else:
+            inner = f'<div class="ph"><i class="fas fa-code"></i><span>{esc_text(p["name"])}</span></div>'
+    # a labelled, unlinked video stays visible to assistive tech; linked media is hidden because the title link covers keyboard users
+    aria = ' aria-hidden="true"' if (target or not is_video) else ""
     if not target:
-        return f'<div class="tile-img" aria-hidden="true">{inner}</div>'
-    return (f'<a class="tile-img" target="_blank" rel="noopener" href="{esc(target)}" '
-            f'aria-hidden="true" tabindex="-1">{inner}</a>')
+        return f'<div class="{cls}"{aria}>{inner}</div>'
+    return f'<a class="{cls}" target="_blank" rel="noopener" href="{esc(target)}"{aria} tabindex="-1">{inner}</a>'
 
 
 def render_tile(p):
