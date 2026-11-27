@@ -20,6 +20,22 @@
       "wide": true
     },
     {
+      "name": "kinship",
+      "desc": "the consumer app for pet owners at partner vet practices. message your vet team, book appointments and request repeat prescriptions. 4.5★ on the app store. built with react native and typescript at kinship partners, a mars incorporated affiliate.",
+      "chips": [
+        "react native",
+        "typescript"
+      ],
+      "code": null,
+      "live": "https://apps.apple.com/gb/app/the-kinship-app/id6446069410",
+      "media": {
+        "kind": "video",
+        "shape": "portrait",
+        "src": "img/projects/kinship.mp4",
+        "poster": "img/projects/kinship.png"
+      }
+    },
+    {
       "name": "expo-docs-rag",
       "desc": "ask questions about expo router and get answers that cite the exact doc passages they came from. hybrid bm25 + embeddings search, with an eval suite and dashboard. python, fastapi and claude.",
       "chips": [
