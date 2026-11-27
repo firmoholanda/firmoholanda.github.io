@@ -176,6 +176,12 @@ section { padding: var(--s7) 0; }
   display: block; width: 100%; aspect-ratio: 1 / 1.618; height: auto; object-fit: contain;
   border-radius: var(--s3); background: var(--bg-alt);
 }
+.tile-img.vid { position: relative; }
+.tile-img.vid video {
+  display: block; width: 100%; aspect-ratio: 1.618 / 1; height: auto; object-fit: cover; object-position: top;
+  border-radius: var(--s3); background: var(--bg-alt);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
 .vid-toggle {
   position: absolute; right: var(--s2); bottom: var(--s2);
   font: inherit; font-size: var(--fs-xs); line-height: 1; cursor: pointer;
