@@ -82,6 +82,20 @@ img { display: block; max-width: 100%; height: auto; }
   transition: color .3s;
 }
 .nav-item:hover { color: #fff; text-decoration: none; }
+.nav-item { position: relative; }
+.nav-item::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: var(--s2); height: 1px;
+  background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.28,.11,.32,1);
+}
+.nav-item[aria-current="true"] { color: #fff; }
+.nav-item[aria-current="true"]::after { transform: scaleX(1); }
+
+/* section entrance when reached from the nav */
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(var(--s4)); }
+  to { opacity: 1; transform: none; }
+}
+.nav-anim > * { animation: section-in .9s cubic-bezier(.28,.11,.32,1) both; }
 
 /* hero */
 .hero { text-align: center; padding: var(--s7) var(--s3) var(--s6); }
