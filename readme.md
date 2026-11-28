@@ -8,6 +8,7 @@ Plain HTML, CSS and a little JavaScript. No framework, no runtime dependencies.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page. The project tiles between the `projects:` markers are generated, do not edit them by hand. |
+| `resume-firmo-holanda.pdf` | The current resume, linked from the page. Replace this file to update it; `git log -- resume-firmo-holanda.pdf` is the version history. |
 | `data/projects.json` | Single source of truth for every project tile (name, description, chips, links, media). |
 | `scripts/build.py` | Validates the data, renders the tiles into `index.html` and stamps the CSS/JS URLs with a content hash. |
 | `scripts/test_build.py` | Unit tests for the build script. |
