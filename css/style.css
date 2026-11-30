@@ -213,6 +213,11 @@ section { padding: var(--s7) 0; }
 #about p { font-size: var(--fs-1); color: #a1a1a6; margin-bottom: var(--s3); }
 #about a { color: #2997ff; }
 
+/* how i code */
+#how-i-code { background: var(--bg); padding-bottom: 0; }
+#how-i-code .section-title { margin-bottom: var(--s5); }
+#how-i-code p { font-size: var(--fs-1); color: var(--muted); margin-bottom: var(--s3); }
+
 /* experience */
 #experience { background: var(--bg); }
 .jobs { margin-top: var(--s5); }
