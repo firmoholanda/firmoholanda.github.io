@@ -285,5 +285,4 @@ section { padding: calc(var(--s7) / 2) 0 var(--s7); } /* top is half of bottom *
   .tile, .card, .tile-img img { transition: none; }
   .tile:hover, .card:hover { transform: none; }
   .tile:hover .tile-img img { transform: none; }
-  .y, .y.gold { transition-duration: .9s; } /* the calm yellow moment fades in and out slowly */
 }
