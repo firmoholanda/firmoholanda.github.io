@@ -109,7 +109,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-size: clamp(var(--fs-4), 8vw, var(--fs-5));
   font-weight: 600; letter-spacing: -0.015em; line-height: 1.1;
 }
-.hero h1 .y { color: var(--yellow); }
+.y { color: var(--yellow); } /* the yellow i in firmo */
 .subhead {
   font-size: clamp(var(--fs-1), 4vw, var(--fs-2)); font-weight: 600;
   margin-top: var(--s1); line-height: 1.2;
@@ -241,6 +241,7 @@ section { padding: calc(var(--s7) / 2) 0 var(--s7); } /* top is half of bottom *
 /* footer */
 #copyrights { background: var(--bg-alt); border-top: 1px solid #d2d2d7; padding: var(--s3) 0; font-size: var(--fs-xs); color: var(--muted); text-align: center; }
 #copyrights a { color: var(--text); }
+#copyrights .y { font-weight: 700; text-shadow: 0 0 1px rgba(0, 0, 0, .55), 0 0 1px rgba(0, 0, 0, .55); } /* keeps the small yellow i visible on gray */
 
 /* card shadows */
 .card, .tile {
