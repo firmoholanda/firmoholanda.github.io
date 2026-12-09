@@ -273,10 +273,6 @@ section { padding: calc(var(--s7) / 2) 0 var(--s7); } /* top is half of bottom *
   .hero { padding-top: var(--s6); }
 }
 
-@media (max-width: 359px) {
-  .nav-hide-xs { display: none; }
-}
-
 /* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
