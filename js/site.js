@@ -1,57 +1,74 @@
-// nav tabs and the i in firmo blinking gray at random
-// "init" is the hero plus the highlights. without js, every section stays visible.
+// the i in firmo blinks gray at random; nav: eased scroll (accelerates, then decelerates), animate the section you jump to, mark the section in view
 (function () {
-  var root = document.documentElement;
-  var ids = ['home', 'portfolio', 'about', 'how-i-code', 'experience', 'faq'];
-  var panels = {
-    home: [document.getElementById('home'), document.querySelector('section.values')],
-    portfolio: [document.getElementById('portfolio')],
-    about: [document.getElementById('about')],
-    'how-i-code': [document.getElementById('how-i-code')],
-    experience: [document.getElementById('experience')],
-    faq: [document.getElementById('faq')]
-  };
-  var links = [].slice.call(document.querySelectorAll('a[href^="#"]'));
-  var navLinks = [].slice.call(document.querySelectorAll('.navbar a[href^="#"]'));
-  if (!navLinks.length) return;
+  var links = [].slice.call(document.querySelectorAll('.navbar a[href^="#"]'));
+  if (!links.length) return;
 
-  function play(el) {
-    el.classList.remove('nav-anim');
-    void el.offsetWidth; // restart the animation
-    el.classList.add('nav-anim');
-    setTimeout(function () { el.classList.remove('nav-anim'); }, 1400);
+  var root = document.documentElement;
+  var DURATION = 1000;
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } // easeInOutCubic
+
+  var cancelScroll = null; // stops the running animation, if any
+
+  function scrollToY(y) {
+    if (cancelScroll) cancelScroll();
+    var start = window.pageYOffset, dist = y - start, t0 = null, stopped = false;
+    root.style.scrollBehavior = 'auto'; // our own easing, not the browser's
+    function stop() {
+      stopped = true;
+      root.style.scrollBehavior = '';
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); });
+      cancelScroll = null;
+    }
+    // never fight the user: any manual scroll input ends the animation
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    cancelScroll = stop;
+    function step(ts) {
+      if (stopped) return;
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / DURATION, 1);
+      window.scrollTo(0, start + dist * ease(p));
+      if (p < 1) { requestAnimationFrame(step); } else { stop(); }
+    }
+    requestAnimationFrame(step);
   }
 
-  function show(id, animate) {
-    if (ids.indexOf(id) < 0) id = 'home';
-    ids.forEach(function (k) {
-      panels[k].forEach(function (el) {
-        if (!el) return;
-        el.hidden = k !== id;
-        if (k === id && animate) play(el);
-      });
-    });
-    navLinks.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = '';
+  function play(target) {
+    target.classList.remove('nav-anim');
+    void target.offsetWidth; // restart the animation
+    target.classList.add('nav-anim');
+    setTimeout(function () { target.classList.remove('nav-anim'); }, 1400);
   }
 
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href').slice(1);
-      if (ids.indexOf(id) < 0) return;
+      var hash = a.getAttribute('href');
+      var target = document.querySelector(hash);
+      if (!target) return;
       e.preventDefault();
-      show(id, true);
-      if (history.pushState) history.pushState(null, '', '#' + id);
+      var navHeight = document.querySelector('.navbar').offsetHeight;
+      var y = hash === '#home' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+      var max = root.scrollHeight - window.innerHeight;
+      scrollToY(Math.max(0, Math.min(y, max)));
+      setTimeout(function () { play(target); }, DURATION * 0.55); // as the section arrives
+      if (history.pushState) history.pushState(null, '', hash);
     });
   });
 
-  window.addEventListener('popstate', function () { show(location.hash.slice(1), false); });
-  show(location.hash.slice(1), false);
+  if (!('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      var a = byId[en.target.id];
+      if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(byId).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
 })();
 
 // the i in "firmo" blinks gray now and then, and every so often turns yellow for a moment.
