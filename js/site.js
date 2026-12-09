@@ -1,4 +1,4 @@
-// nav: eased scroll (accelerates, then decelerates), animate the section you jump to, mark the section in view
+// the i in firmo blinks gray at random; nav: eased scroll (accelerates, then decelerates), animate the section you jump to, mark the section in view
 (function () {
   var links = [].slice.call(document.querySelectorAll('.navbar a[href^="#"]'));
   if (!links.length) return;
@@ -68,5 +68,27 @@
   Object.keys(byId).forEach(function (id) {
     var el = document.getElementById(id);
     if (el) io.observe(el);
+  });
+})();
+
+// the i in "firmo" blinks gray now and then. each one keeps its own random clock.
+// off at rest: nothing runs for visitors who prefer reduced motion.
+(function () {
+  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mq && mq.matches) return;
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  [].slice.call(document.querySelectorAll('.y')).forEach(function (el) {
+    // a blink is a list of [state, ms] steps; a quarter of them stutter, like a bad bulb
+    function blink() {
+      var steps = Math.random() < 0.25
+        ? [[1, 70], [0, 70], [1, rand(110, 200)]]
+        : [[1, rand(120, 320)]];
+      (function run(i) {
+        if (i === steps.length) { el.classList.remove('off'); return setTimeout(blink, rand(1200, 5200)); }
+        el.classList.toggle('off', steps[i][0] === 1 && !document.hidden);
+        setTimeout(function () { run(i + 1); }, steps[i][1]);
+      })(0);
+    }
+    setTimeout(blink, rand(600, 2400));
   });
 })();
