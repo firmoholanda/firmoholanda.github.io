@@ -72,15 +72,17 @@
 })();
 
 // the i in "firmo" blinks gray now and then, and every so often turns yellow for a moment.
-// each one keeps its own random clock. nothing runs for visitors who prefer reduced motion.
+// each one keeps its own random clock. with reduced motion on, the calm version: only the
+// yellow moment, as a slow fade (see css), no gray flashes and no stutter.
 (function () {
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq && mq.matches) return;
+  function calm() { return !!(mq && mq.matches); } // read live, so a settings change applies at once
   function rand(a, b) { return a + Math.random() * (b - a); }
   [].slice.call(document.querySelectorAll('.y')).forEach(function (el) {
     // an episode is a list of [class, ms] steps: a gray blink (a quarter of them stutter, like a bad bulb)
     // or, one time in five, a slow yellow moment
     function episode() {
+      if (calm()) return [['gold', rand(1600, 2400)]];
       var r = Math.random();
       if (r < 0.2) return [['gold', rand(700, 1300)]];
       if (r < 0.4) return [['off', 70], ['', 70], ['off', rand(110, 200)]];
@@ -90,7 +92,7 @@
       var steps = document.hidden ? [] : episode();
       (function run(i) {
         el.classList.remove('off', 'gold');
-        if (i === steps.length) return setTimeout(blink, rand(1200, 5200));
+        if (i === steps.length) return setTimeout(blink, calm() ? rand(4000, 9000) : rand(1200, 5200));
         if (steps[i][0]) el.classList.add(steps[i][0]);
         setTimeout(function () { run(i + 1); }, steps[i][1]);
       })(0);
