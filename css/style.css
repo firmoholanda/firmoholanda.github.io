@@ -286,3 +286,6 @@ section { padding: calc(var(--s7) / 2) 0 var(--s7); } /* top is half of bottom *
   .tile:hover, .card:hover { transform: none; }
   .tile:hover .tile-img img { transform: none; }
 }
+
+/* nav tabs: the hidden attribute must win over any display rule */
+[hidden] { display: none !important; }
