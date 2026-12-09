@@ -78,7 +78,7 @@ img { display: block; max-width: 100%; height: auto; }
 .nav-item {
   font-size: var(--fs-xs); letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.92);
-  display: inline-flex; align-items: center; min-height: 44px;
+  display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap;
   transition: color .3s;
 }
 .nav-item:hover { color: #fff; text-decoration: none; }
@@ -271,6 +271,10 @@ section { padding: var(--s7) 0; }
   .tile { padding: var(--s4) var(--s3); }
   .nav-hide-sm { display: none; }
   .hero { padding-top: var(--s6); }
+}
+
+@media (max-width: 359px) {
+  .nav-hide-xs { display: none; }
 }
 
 /* reduced motion */
