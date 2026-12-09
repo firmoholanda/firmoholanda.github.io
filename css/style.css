@@ -34,6 +34,7 @@
   --bg-alt: #f5f5f7;
   --link: #0066cc;
   --blink: #a1a1a6;
+  --yellow: #ffe800;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -111,6 +112,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .y { transition: color .12s; } /* the i in firmo, see js/site.js */
 .y.off { color: var(--blink); }
+.y.gold { color: var(--yellow); transition-duration: .35s; }
+#copyrights .y.gold { text-shadow: 0 0 1px rgba(0, 0, 0, .55), 0 0 1px rgba(0, 0, 0, .55); } /* keeps the yellow i visible on gray */
 .subhead {
   font-size: clamp(var(--fs-1), 4vw, var(--fs-2)); font-weight: 600;
   margin-top: var(--s1); line-height: 1.2;

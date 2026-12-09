@@ -71,21 +71,27 @@
   });
 })();
 
-// the i in "firmo" blinks gray now and then. each one keeps its own random clock.
-// off at rest: nothing runs for visitors who prefer reduced motion.
+// the i in "firmo" blinks gray now and then, and every so often turns yellow for a moment.
+// each one keeps its own random clock. nothing runs for visitors who prefer reduced motion.
 (function () {
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if (mq && mq.matches) return;
   function rand(a, b) { return a + Math.random() * (b - a); }
   [].slice.call(document.querySelectorAll('.y')).forEach(function (el) {
-    // a blink is a list of [state, ms] steps; a quarter of them stutter, like a bad bulb
+    // an episode is a list of [class, ms] steps: a gray blink (a quarter of them stutter, like a bad bulb)
+    // or, one time in five, a slow yellow moment
+    function episode() {
+      var r = Math.random();
+      if (r < 0.2) return [['gold', rand(700, 1300)]];
+      if (r < 0.4) return [['off', 70], ['', 70], ['off', rand(110, 200)]];
+      return [['off', rand(120, 320)]];
+    }
     function blink() {
-      var steps = Math.random() < 0.25
-        ? [[1, 70], [0, 70], [1, rand(110, 200)]]
-        : [[1, rand(120, 320)]];
+      var steps = document.hidden ? [] : episode();
       (function run(i) {
-        if (i === steps.length) { el.classList.remove('off'); return setTimeout(blink, rand(1200, 5200)); }
-        el.classList.toggle('off', steps[i][0] === 1 && !document.hidden);
+        el.classList.remove('off', 'gold');
+        if (i === steps.length) return setTimeout(blink, rand(1200, 5200));
+        if (steps[i][0]) el.classList.add(steps[i][0]);
         setTimeout(function () { run(i + 1); }, steps[i][1]);
       })(0);
     }
