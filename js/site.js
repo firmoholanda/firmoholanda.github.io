@@ -72,10 +72,8 @@
 })();
 
 // the i in "firmo" blinks gray now and then, and every so often turns yellow for a moment.
-// each one keeps its own random clock. nothing runs for visitors who prefer reduced motion.
+// each one keeps its own random clock. always runs, even with reduced motion on (his choice).
 (function () {
-  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq && mq.matches) return;
   function rand(a, b) { return a + Math.random() * (b - a); }
   [].slice.call(document.querySelectorAll('.y')).forEach(function (el) {
     // an episode is a list of [class, ms] steps: a gray blink (a quarter of them stutter, like a bad bulb)
