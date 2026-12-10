@@ -21,7 +21,8 @@
 | 📎 `assets/resume-firmo-holanda.pdf` | the current resume, linked from the page. replace this file to update it; `git log --follow -- assets/resume-firmo-holanda.pdf` is the version history. |
 | 🧩 `data/projects.json` | single source of truth for every project tile (name, description, chips, links, media). |
 | ⚙️ `scripts/build.py` | validates the data, renders the tiles into `index.html` and stamps the css/js urls with a content hash. |
-| 🧪 `scripts/test_build.py` | unit tests for the build script. |
+| 🧪 `scripts/test_build.py` | unit tests for the build script, plus checks on the real page (nav, resume link, local references). |
+| 🔬 `scripts/test_site.py` | whole-project checks: head/seo metadata, page structure, assets, css/js sanity, project data, readme paths and build helpers. |
 | 🎨 `css/style.css` | styles. spacing, type scale and proportions follow the golden ratio (see the header comment). |
 | ✨ `js/site.js` | eased nav scroll with a section animation and current-section marker. |
 | 🖼️ `img/`, `img/projects/` | images and videos. the build warns about files nothing references. `img/source/` holds original masters and is ignored by that warning. |

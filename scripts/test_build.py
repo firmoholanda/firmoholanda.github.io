@@ -1,5 +1,6 @@
 """Tests for scripts/build.py. Run: python3 -m unittest discover -s scripts -v"""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -141,6 +142,36 @@ class PageTests(unittest.TestCase):
         projects = json.loads(build.DATA.read_text())["projects"]
         build.validate(projects)
         self.assertEqual(build.build(check=True), 0, "run: python3 scripts/build.py")
+
+
+class SitePageTests(unittest.TestCase):
+    """Checks on the real index.html: nav, resume link and local references."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = (build.ROOT / "index.html").read_text()
+        nav = re.search(r'<nav.*?</nav>', cls.page, re.S)
+        cls.nav = nav.group(0) if nav else ""
+
+    def test_nav_has_no_resume_tab(self):
+        self.assertTrue(self.nav, "nav not found")
+        self.assertNotIn("resume", self.nav.lower())
+
+    def test_nav_anchors_point_to_existing_sections(self):
+        anchors = re.findall(r'href="#([\w-]+)"', self.nav)
+        self.assertTrue(anchors)
+        for a in anchors:
+            self.assertIn(f'id="{a}"', self.page, f"nav links to missing #{a}")
+
+    def test_resume_pdf_exists_and_is_linked_from_assets(self):
+        pdf = build.ROOT / "assets/resume-firmo-holanda.pdf"
+        self.assertTrue(pdf.is_file() and pdf.stat().st_size > 0)
+        self.assertIn('href="assets/resume-firmo-holanda.pdf"', self.page)
+        self.assertFalse((build.ROOT / "resume-firmo-holanda.pdf").exists())
+
+    def test_local_references_exist(self):
+        for ref in re.findall(r'(?:href|src)="([^"#?:]+\.[a-z0-9]+)(?:\?[^"]*)?"', self.page):
+            self.assertTrue((build.ROOT / ref).exists(), f"missing file: {ref}")
 
 
 if __name__ == "__main__":
