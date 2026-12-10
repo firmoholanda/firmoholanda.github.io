@@ -96,3 +96,25 @@
     setTimeout(blink, rand(600, 2400));
   });
 })();
+
+// easter egg: click the i in the hero and the light bulb switches on, warming the whole page from the i.
+// click again to switch it off, or it goes off by itself after a few seconds.
+(function () {
+  var el = document.querySelector('.hero .y');
+  if (!el) return;
+  var root = document.documentElement, timer = null;
+  function off() {
+    clearTimeout(timer);
+    root.classList.remove('bulb');
+    el.classList.remove('lit');
+  }
+  el.addEventListener('click', function () {
+    if (root.classList.contains('bulb')) return off();
+    var r = el.getBoundingClientRect();
+    root.style.setProperty('--bulb-x', (r.left + r.width / 2) + 'px');
+    root.style.setProperty('--bulb-y', (r.top + r.height / 2) + 'px');
+    root.classList.add('bulb');
+    el.classList.add('lit');
+    timer = setTimeout(off, 3200);
+  });
+})();

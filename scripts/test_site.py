@@ -145,7 +145,7 @@ class CssJsTests(unittest.TestCase):
     def test_css_custom_properties_are_defined(self):
         css = (ROOT / "css/style.css").read_text()
         defined = set(re.findall(r"(--[\w-]+)\s*:", css))
-        used = set(re.findall(r"var\((--[\w-]+)", css))
+        used = set(re.findall(r"var\((--[\w-]+)\s*\)", css))  # var(--x, fallback) may be set from js
         self.assertEqual(sorted(used - defined), [])
 
     def test_css_has_reduced_motion_and_mobile_rules(self):
@@ -162,6 +162,22 @@ class CssJsTests(unittest.TestCase):
         js = (ROOT / "js/site.js").read_text()
         self.assertIn(".navbar", js)
         self.assertTrue(any("navbar" in a.get("class", "") for t, a in DOC.tags if t == "div") or "navbar" in PAGE)
+
+    def test_bulb_easter_egg_is_wired_to_the_hero_i(self):
+        js = (ROOT / "js/site.js").read_text()
+        css = (ROOT / "css/style.css").read_text()
+        self.assertIn("'.hero .y'", js)
+        for cls in ("bulb", "lit"):
+            self.assertIn(f"'{cls}'", js)
+        self.assertIn("html.bulb::after", css)
+        self.assertIn(".y.lit", css)
+        hero = re.search(r'<header id="home".*?</header>', PAGE, re.S).group(0)
+        self.assertIn('<span class="y">i</span>', hero)
+
+    def test_bulb_overlay_never_blocks_clicks(self):
+        css = (ROOT / "css/style.css").read_text()
+        block = re.search(r"html::after \{(.*?)\}", css, re.S).group(1)
+        self.assertIn("pointer-events: none", block)
 
 
 class ProjectDataTests(unittest.TestCase):

@@ -113,6 +113,15 @@ img { display: block; max-width: 100%; height: auto; }
 .y { transition: color .12s; } /* the i in firmo, see js/site.js */
 .y.off { color: var(--blink); }
 .y.gold { color: var(--yellow); transition-duration: .35s; }
+.hero .y { cursor: pointer; }
+/* easter egg: click the i in the hero and the light bulb turns on (see js/site.js) */
+.y.lit { color: var(--yellow); text-shadow: 0 0 .18em var(--yellow), 0 0 .5em rgba(255, 232, 0, .75); transition-duration: .2s; }
+html::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: radial-gradient(circle at var(--bulb-x, 50%) var(--bulb-y, 20%), #fff3a0 0, #fff9d0 34%, #fffef4 70%);
+  mix-blend-mode: multiply; opacity: 0; transition: opacity .6s ease;
+}
+html.bulb::after { opacity: 1; }
 #copyrights .y.gold { text-shadow: 0 0 1px rgba(0, 0, 0, .55), 0 0 1px rgba(0, 0, 0, .55); } /* keeps the yellow i visible on gray */
 .subhead {
   font-size: clamp(var(--fs-1), 4vw, var(--fs-2)); font-weight: 600;

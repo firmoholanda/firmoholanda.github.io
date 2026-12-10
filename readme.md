@@ -24,7 +24,7 @@
 | 🧪 `scripts/test_build.py` | unit tests for the build script, plus checks on the real page (nav, resume link, local references). |
 | 🔬 `scripts/test_site.py` | whole-project checks: head/seo metadata, page structure, assets, css/js sanity, project data, readme paths and build helpers. |
 | 🎨 `css/style.css` | styles. spacing, type scale and proportions follow the golden ratio (see the header comment). |
-| ✨ `js/site.js` | eased nav scroll with a section animation and current-section marker. |
+| ✨ `js/site.js` | eased nav scroll with a section animation and current-section marker, the blinking i and the light bulb easter egg. |
 | 🖼️ `img/`, `img/projects/` | images and videos. the build warns about files nothing references. `img/source/` holds original masters and is ignored by that warning. |
 | 🌊 `echo/echo-ripple.tsx` | standalone react native tap-ripple component ("echoes" tribute), linked from the page footer. not part of the site build. |
 
