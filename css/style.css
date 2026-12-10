@@ -229,7 +229,7 @@ section { padding: calc(var(--s7) / 2) 0 var(--s7); } /* top is half of bottom *
 #about a { color: #2997ff; }
 
 /* how i code */
-#how-i-code { background: var(--bg); padding-bottom: 0; }
+#how-i-code { background: var(--bg); padding-bottom: var(--s7); min-height: calc(100vh - var(--s6)); }
 #how-i-code .section-title { margin-bottom: var(--s5); }
 #how-i-code p { font-size: var(--fs-1); color: var(--muted); margin-bottom: var(--s3); }
 
