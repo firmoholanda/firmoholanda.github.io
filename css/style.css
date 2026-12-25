@@ -69,9 +69,7 @@ img { display: block; max-width: 100%; height: auto; }
 .navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--s5);
-  background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
+  background: #666; /* solid on purpose: backdrop-filter painted a darker band across the bar in chrome */
 }
 .nav-inner {
   max-width: var(--wrap); height: 100%; margin: 0 auto; padding: 0 var(--s3);
