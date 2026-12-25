@@ -53,6 +53,21 @@
       }
     },
     {
+      "name": "pihole-times",
+      "desc": "a live tail of pi-hole v6 dns queries, one line per query with its reply time in ms. read only, in the terminal or as a web page on your local network. bash, curl and jq.",
+      "chips": [
+        "bash",
+        "pi-hole",
+        "jq"
+      ],
+      "code": "https://github.com/firmoholanda/pihole-times",
+      "live": null,
+      "media": {
+        "kind": "image",
+        "src": "img/projects/pihole-times.png"
+      }
+    },
+    {
       "name": "expo-docs-rag",
       "desc": "ask questions about expo router and get answers that cite the exact doc passages they came from. hybrid bm25 + embeddings search, with an eval suite and dashboard. python, fastapi and claude.",
       "chips": [
